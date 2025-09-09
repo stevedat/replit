@@ -1,0 +1,142 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --muted: #9ca3af;
+  --text: #e5e7eb;
+  --accent: #22d3ee;
+  --accent-2: #60a5fa;
+  --danger: #f87171;
+  --ok: #34d399;
+  --border: #1f2937;
+  --shadow: rgba(0,0,0,0.3);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --round: 10px;
+}
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(34,211,238,0.15), transparent 60%),
+              radial-gradient(1000px 500px at 110% 10%, rgba(96,165,250,0.12), transparent 60%),
+              var(--bg);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(17,24,39,0.8), rgba(17,24,39,0.5));
+  position: sticky; top: 0; z-index: 5;
+}
+.brand {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.brand .dot { color: var(--accent); margin-left: 6px; }
+.actions button {
+  margin-left: 8px;
+}
+button {
+  background: #1f2937;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform .05s ease, background .2s ease;
+}
+button:hover { background: #243042; }
+button:active { transform: translateY(1px); }
+button.primary {
+  background: linear-gradient(90deg, rgba(34,211,238,0.25), rgba(96,165,250,0.25));
+  border-color: #2b3546;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 220px 1fr 40%;
+  gap: 12px;
+  padding: 12px;
+}
+@media (max-width: 1100px) {
+  .main { grid-template-columns: 1fr; }
+  .sidebar { order: 1; }
+  .preview { order: 2; }
+  .editor  { order: 3; }
+}
+
+.sidebar, .editor, .preview {
+  background: rgba(17,24,39,0.65);
+  border: 1px solid var(--border);
+  border-radius: var(--round);
+  box-shadow: 0 10px 30px var(--shadow);
+  overflow: hidden;
+}
+
+.sidebar { padding: 12px; }
+.sidebar h2 { margin: 6px 0 8px; font-size: 15px; color: var(--muted); }
+.file-list { list-style: none; padding: 0; margin: 0 0 10px; }
+.file-list li {
+  padding: 8px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid transparent;
+}
+.file-list li:hover { background: #171f2d; }
+.file-list li.active { background: #1f2a3d; border-color: #283548; }
+
+.sidebar .preset h3, .about h3 { font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+.sidebar .preset button { width: 100%; margin: 4px 0; }
+
+.editor { display: flex; flex-direction: column; }
+.tabs {
+  display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--border);
+  background: #0e1523;
+}
+.tab {
+  border-radius: 20px; padding: 6px 12px; font-size: 13px;
+  background: #141b2a; border-color: #222a39;
+}
+.tab.active { background: #162235; border-color: #2a384b; }
+
+#codeArea {
+  flex: 1; width: 100%; padding: 12px 14px; resize: none; outline: none;
+  font-family: var(--mono); font-size: 14px; line-height: 1.5;
+  background: #0b1020; color: #dbeafe; border: none;
+}
+.statusbar {
+  display: flex; justify-content: space-between; padding: 6px 10px;
+  border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;
+  background: #0e1523;
+}
+
+.preview { display: flex; flex-direction: column; }
+.preview-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 10px; border-bottom: 1px solid var(--border);
+  background: #0e1523; color: var(--muted);
+}
+#previewFrame {
+  flex: 1; width: 100%; height: 420px; border: none; background: #0b1020;
+}
+.console { border-top: 1px solid var(--border); }
+.console summary { padding: 10px; cursor: pointer; color: var(--muted); }
+.console-output {
+  height: 160px; overflow: auto; padding: 10px; background: #0b1020; font-family: var(--mono);
+}
+.console .console-line { margin: 2px 0; white-space: pre-wrap; word-break: break-word; }
+.console .log    { color: #bfe0ff; }
+.console .warn   { color: #fde68a; }
+.console .error  { color: #fecaca; }
+.console-actions { padding: 8px 10px; border-top: 1px solid var(--border); text-align: right; }
+
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+
+.footer {
+  padding: 10px 14px; border-top: 1px solid var(--border); color: var(--muted);
+  background: #0e1523; text-align: center;
+}

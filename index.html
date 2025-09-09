@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini-Replit — HTML/CSS/JS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">mini‑replit<span class="dot">●</span></div>
+    <div class="actions">
+      <button id="newBtn" title="Tạo mới">New</button>
+      <button id="runBtn" class="primary" title="Chạy (Ctrl+Enter)">Run ▶</button>
+      <button id="shareBtn" title="Chia sẻ qua URL hash">Share 🔗</button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="sidebar">
+      <h2>Files</h2>
+      <ul id="fileList" class="file-list">
+        <li data-file="index.html" class="active">index.html</li>
+        <li data-file="style.css">style.css</li>
+        <li data-file="script.js">script.js</li>
+      </ul>
+
+      <div class="preset">
+        <h3>Templates</h3>
+        <button id="blankTpl">Blank</button>
+        <button id="landingTpl">Landing</button>
+      </div>
+
+      <div class="about">
+        <h3>Tips</h3>
+        <p>• Bấm <strong>Run</strong> để xem Preview.</p>
+        <p>• <strong>Share</strong> tạo URL hash để gửi cho người khác.</p>
+        <p>• Tự động lưu vào trình duyệt.</p>
+      </div>
+    </section>
+
+    <section class="editor">
+      <div class="tabs">
+        <button class="tab active" data-file="index.html">index.html</button>
+        <button class="tab" data-file="style.css">style.css</button>
+        <button class="tab" data-file="script.js">script.js</button>
+      </div>
+      <textarea id="codeArea" spellcheck="false"></textarea>
+      <div class="statusbar">
+        <span id="status">Ready</span>
+        <span id="charCount"></span>
+      </div>
+    </section>
+
+    <section class="preview">
+      <div class="preview-header">
+        <span>Preview</span>
+        <label class="toggle">
+          <input type="checkbox" id="autoRunToggle" checked>
+          <span>Tự chạy</span>
+        </label>
+      </div>
+      <iframe id="previewFrame" sandbox="allow-scripts allow-forms"></iframe>
+
+      <details class="console" open>
+        <summary>Console</summary>
+        <div id="consoleOutput" class="console-output"></div>
+        <div class="console-actions">
+          <button id="clearConsole">Clear</button>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Client‑only • No backend • URL‑share</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
